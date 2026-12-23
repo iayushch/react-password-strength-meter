@@ -1,0 +1,98 @@
+/*
+ * Password Strength — web sign-up page. Colours come from the live meter variables (see password.css).
+ * All motion is driven by GSAP and Motion.
+ */
+.sl-signup {
+  --page: #ffffff;
+  --line: rgba(17, 17, 34, 0.08);
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-ring: rgba(255, 255, 255, 0.9);
+  --card-top: #ffffff;
+
+  position: relative;
+  width: 1200px;
+  height: 742px;
+  overflow: hidden;
+  background: var(--page);
+}
+
+.sl-signup[data-theme='dark'] {
+  --page: #121216;
+  --line: rgba(255, 255, 255, 0.08);
+  --glass: rgba(30, 30, 36, 0.68);
+  --glass-ring: rgba(255, 255, 255, 0.12);
+  --card-top: #121216;
+}
+
+.sl-signup__display {
+  font-family: var(--font-display);
+  letter-spacing: -0.028em;
+}
+
+.sl-signup__header {
+  position: relative;
+  height: 68px;
+  border-bottom: 1px solid var(--line);
+  background: var(--page);
+}
+
+.sl-signup__logo {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 70%, #ffffff), var(--accent) 60%, color-mix(in srgb, var(--accent) 75%, #000000));
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.sl-signup__nav a {
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sl-signup__ghost {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--field-border);
+}
+
+/* --- vault panel: the backdrop washes with the meter colour ---------------------------- */
+.sl-signup__panel {
+  border-radius: 28px;
+  background:
+    radial-gradient(46% 38% at 50% 37%, color-mix(in srgb, var(--mc) 30%, transparent) 0%, transparent 100%),
+    radial-gradient(80% 55% at 85% 105%, color-mix(in srgb, var(--mc) 22%, transparent) 0%, transparent 70%),
+    radial-gradient(70% 50% at 50% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(165deg, color-mix(in srgb, var(--mc) 6%, #ffffff) 0%, color-mix(in srgb, var(--mc) 15%, #eef0f6) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.75),
+    inset 0 -40px 80px -40px color-mix(in srgb, var(--mc) 28%, transparent),
+    0 0 calc(var(--glow) * 70px) calc(var(--glow) * 2px) color-mix(in srgb, var(--mc) calc(var(--glow) * 32%), transparent);
+}
+
+.sl-signup[data-theme='dark'] .sl-signup__panel {
+  background:
+    radial-gradient(46% 38% at 50% 37%, color-mix(in srgb, var(--mc) 26%, transparent) 0%, transparent 100%),
+    radial-gradient(80% 55% at 85% 105%, color-mix(in srgb, var(--mc) 22%, transparent) 0%, transparent 70%),
+    radial-gradient(70% 50% at 50% 0%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(165deg, #212128 0%, color-mix(in srgb, var(--mc) 10%, #131317) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 calc(var(--glow) * 70px) calc(var(--glow) * 2px) color-mix(in srgb, var(--mc) calc(var(--glow) * 32%), transparent);
+}
+
+.sl-signup__vault-ring {
+  border: 1.5px solid color-mix(in srgb, var(--mc) 22%, transparent);
+}
+
+.sl-signup__glass {
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-ring), 0 4px 14px -4px rgba(20, 20, 50, 0.16);
+  backdrop-filter: blur(10px) saturate(1.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+}
+
+.sl-signup__email {
+  background: var(--field-bg);
+  box-shadow: inset 0 0 0 1px var(--field-border);
+}
+
+.sl-signup__step-line {
+  background: var(--field-border);
+}
